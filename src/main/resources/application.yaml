@@ -1,0 +1,42 @@
+ktor:
+  application:
+    modules:
+       - com.apols.ApplicationKt.module
+  deployment:
+    port: 8080
+jwt:
+  secret: "your-super-secret-jwt-key-change-this-in-production"
+  issuer: "local-platform"
+  audience: "local-platform-users"
+  realm: "Local Platform"
+
+database:
+  driver: "org.postgresql.Driver"
+  url: "jdbc:postgresql://localhost:1025/localplatform"
+  user: "postgres"
+  password: "postgres"
+
+email:
+  host: "smtp.gmail.com"
+  port: 587
+  username: "noreply@localplatform.com"
+  password: "password"
+  from: "noreply@localplatform.com"
+  tls: true
+  auth: false
+
+airtel-money:
+  apiUrl: "https://openapi.airtel.africa"
+  merchantId: "your-merchant-id"
+  apiKey: "your-api-key"
+  apiSecret: "your-api-secret"
+  currency: "XAF" # sandbox or production
+ # days before expiry
+
+
+subscription:
+  freeTrialDays: 30
+  proMonthlyPrice: 5000.0
+
+uploads:
+  directory: "uploads"
